@@ -169,3 +169,6 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Removido (comentado) o cartão "Shopee" da seção "Onde comprar"; ficou só o WhatsApp, centralizado.
 - Política de privacidade sem menção à Shopee.
 - Para reativar: remover o comentário `SHOPEE desativada` em `index.html`, trocar o link pelo da loja e voltar `.comprar` para 2 colunas (`style.css`).
+
+## V2.15.2 — Peso do Pólen Apícola
+- Adicionado o chip "1 kg" ao card do Pólen Apícola (sem número de referência, pois não foi informado).

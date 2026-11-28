@@ -1,4 +1,4 @@
-/* Site Mel São José - style.css V2.14 */
+/* Site Mel São José - style.css V2.15.1 */
 :root{
   --ambar:#C98A1B; --ambar-btn:#9A6508; --ambar-esc:#9A6508; --mel:#F2B632; --mel-claro:#FFE29A;
   --creme:#FFF8E7; --marrom:#3B2A12; --texto:#4A3A24; --branco:#fff;
@@ -109,7 +109,7 @@ h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:16px}
 .atacado p{color:#fff8e7;max-width:520px}
 
 /* Onde comprar */
-.comprar{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:780px;margin:34px auto 0}
+.comprar{display:grid;grid-template-columns:1fr;gap:26px;max-width:390px;margin:34px auto 0}
 .caixa{background:var(--creme);border:1px solid #f0e2bd;border-radius:var(--raio);padding:32px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.25s}
 .caixa:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
 .caixa h3{font-size:1.4rem}
@@ -128,6 +128,7 @@ h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:16px}
 /* Rodapé / WhatsApp */
 .rodape{background:#2a1d0b;color:#d9c9a3;text-align:center;padding:26px 0;font-size:.9rem}
 .rodape p{max-width:900px;margin:0 auto;padding:0 10px}
+.rodape .rodape-cadastro{font-size:.8rem;margin-top:8px}
 .zap-caixa{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .zap-flutuante{position:relative;right:auto;bottom:auto;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.2s}
 .zap-flutuante:hover{transform:scale(1.08)}

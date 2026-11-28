@@ -164,3 +164,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - No JSON-LD da organização, `alternateName` recebeu a razão social como está na Receita.
 - Decisão: **não** usar texto escondido (cor igual ao fundo, tamanho zero etc.). O Google trata texto oculto como técnica de spam e pode rebaixar o site.
 - index.html e style.css V2.15.
+
+## V2.15.1 — Shopee desativada temporariamente
+- Removido (comentado) o cartão "Shopee" da seção "Onde comprar"; ficou só o WhatsApp, centralizado.
+- Política de privacidade sem menção à Shopee.
+- Para reativar: remover o comentário `SHOPEE desativada` em `index.html`, trocar o link pelo da loja e voltar `.comprar` para 2 colunas (`style.css`).

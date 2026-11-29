@@ -173,8 +173,7 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 ## V2.15.2 — Peso do Pólen Apícola
 - Adicionado o chip "1 kg" ao card do Pólen Apícola (sem número de referência, pois não foi informado).
 
-## V2.16 — Vídeo de drone na linha do tempo
-- Novo marco final na "Nossa trajetória": **Hoje — A sede vista de cima**, com um vídeo aéreo feito com drone por Douglas (10 s, sem som, repete sem corte visível).
-- `assets/sede-drone.mp4` (960x720, H.264, cerca de 1,5 MB) e `assets/sede-drone.jpg` (foto parada exibida antes do vídeo carregar).
-- O vídeo só é baixado e tocado quando aparece na tela (`preload="none"` + IntersectionObserver) e pausa ao sair. Com "reduzir movimento" ou economia de dados, fica a foto parada com controles para tocar.
-- Versões: index.html, style.css e script.js V2.16. Para voltar: reverter o PR da V2.16.
+## V2.16 — Sede vista de cima na linha do tempo
+- Novo marco final na "Nossa trajetória": **Hoje — A sede vista de cima**, com uma foto aérea tirada de um vídeo de drone feito por Douglas (`assets/historia-7.jpg`, 1200x900).
+- Primeiro foi testado o vídeo em repetição no lugar da foto; Douglas preferiu a imagem parada (melhor quadro do vídeo).
+- Versões: index.html V2.16 (style.css e script.js sem mudança). Para voltar: reverter o PR da V2.16.

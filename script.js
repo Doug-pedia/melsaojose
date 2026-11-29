@@ -1,4 +1,4 @@
-// Site Mel São José - script.js V2.16
+// Site Mel São José - script.js V2.14
 const btn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 btn.addEventListener('click', () => {
@@ -88,19 +88,3 @@ if (zapBtn && zapLista) {
   document.addEventListener('click', e => { if (!zapLista.hidden && !e.target.closest('.zap-caixa')) fechar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !zapLista.hidden) { fechar(); zapBtn.focus(); } });
 }
-
-// V2.16: vídeo de drone da linha do tempo — só baixa e toca quando aparece na tela; pausa ao sair.
-// Quem prefere menos movimento ou usa economia de dados vê a foto parada e pode tocar pelos controles.
-(function () {
-  const vids = document.querySelectorAll('video.video-drone');
-  if (!vids.length) return;
-  const semMovimento = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const economia = navigator.connection && navigator.connection.saveData;
-  vids.forEach(v => {
-    if (semMovimento || economia || !('IntersectionObserver' in window)) { v.controls = true; return; }
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => { v.controls = true; }); }
-      else v.pause();
-    }), { threshold: 0.25 }).observe(v);
-  });
-})();

@@ -183,3 +183,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Rodapé: link "Avalie no Google" ao lado da Política de Privacidade.
 - Horário de atendimento visível no subtítulo do Contato: das 8h às 11h30 e das 13h30 às 18h. Os dias da semana não foram informados, por isso o horário ainda não entrou nos dados estruturados (`openingHoursSpecification` exige os dias).
 - Versões: index.html e style.css V2.17. Para voltar: reverter o PR da V2.17.
+
+## V2.17.1 — Dias de atendimento
+- Contato: "de segunda a sexta, das 8h às 11h30 e das 13h30 às 18h".
+- JSON-LD: `hoursAvailable` (dois `OpeningHoursSpecification`, seg–sex 08:00–11:30 e 13:30–18:00) no `ContactPoint` de atendimento. Fica no ponto de contato porque `openingHoursSpecification` não é propriedade de `Organization`.
+- index.html V2.17.1.

@@ -1,4 +1,4 @@
-/* Site Mel São José - style.css V2.15.1 */
+/* Site Mel São José - style.css V2.17 */
 :root{
   --ambar:#C98A1B; --ambar-btn:#9A6508; --ambar-esc:#9A6508; --mel:#F2B632; --mel-claro:#FFE29A;
   --creme:#FFF8E7; --marrom:#3B2A12; --texto:#4A3A24; --branco:#fff;
@@ -126,6 +126,13 @@ h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:16px}
 .redes a{color:var(--mel);font-weight:800;text-decoration:none;margin:0 8px}
 
 /* Rodapé / WhatsApp */
+/* V2.17: convite para avaliar no Google (seção Contato) */
+.avaliar{max-width:720px;margin:34px auto 0;padding:26px 28px;border-radius:var(--raio);background:rgba(255,255,255,.07);border:1px solid var(--mel);text-align:center;color:#fff}
+.avaliar p{margin-bottom:16px;line-height:1.5}
+.avaliar strong{color:var(--mel)}
+.btn-avaliar{background:var(--mel);border-color:var(--mel);color:#2a1d0b}
+.btn-avaliar span{color:#2a1d0b}
+.btn-avaliar:hover{background:#fff;border-color:#fff;color:#2a1d0b}
 .rodape{background:#2a1d0b;color:#d9c9a3;text-align:center;padding:26px 0;font-size:.9rem}
 .rodape p{max-width:900px;margin:0 auto;padding:0 10px}
 .rodape .rodape-cadastro{font-size:.8rem;margin-top:8px}

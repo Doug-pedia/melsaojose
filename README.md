@@ -177,3 +177,9 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Novo marco final na "Nossa trajetória": **Hoje — A sede vista de cima**, com uma foto aérea tirada de um vídeo de drone feito por Douglas (`assets/historia-7.jpg`, 1200x900).
 - Primeiro foi testado o vídeo em repetição no lugar da foto; Douglas preferiu a imagem parada (melhor quadro do vídeo).
 - Versões: index.html V2.16 (style.css e script.js sem mudança). Para voltar: reverter o PR da V2.16.
+
+## V2.17 — Avaliação no Google e horário de atendimento
+- Seção "Fale com a gente": quadro "Já é nosso cliente?" com o botão **Avaliar no Google** (https://g.page/r/CSbWP-G1ka-EEBM/review, abre em nova aba).
+- Rodapé: link "Avalie no Google" ao lado da Política de Privacidade.
+- Horário de atendimento visível no subtítulo do Contato: das 8h às 11h30 e das 13h30 às 18h. Os dias da semana não foram informados, por isso o horário ainda não entrou nos dados estruturados (`openingHoursSpecification` exige os dias).
+- Versões: index.html e style.css V2.17. Para voltar: reverter o PR da V2.17.

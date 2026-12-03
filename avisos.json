@@ -1,0 +1,16 @@
+{
+  "versao": "V1",
+  "ajuda": "Cada aviso aparece de 'inicio' até 'fim' (inclusive), pela data de Brasília, e some sozinho no dia seguinte. Formato das datas: AAAA-MM-DD. 'imagem' e 'botao' são opcionais.",
+  "avisos": [
+    {
+      "id": "recesso-2026",
+      "titulo": "Recesso de fim de ano",
+      "texto": "Estaremos em recesso de 24/12 a 03/01 e retomamos o atendimento em 04/01. Antecipe o seu pedido!",
+      "inicio": "2026-12-03",
+      "fim": "2027-01-03",
+      "imagem": "assets/aviso-recesso-2026.jpg",
+      "imagem_alt": "Comunicado: recesso de fim de ano de 24/12 a 03/01. Retomamos o atendimento em 04/01. WhatsApp Vanderlei (44) 9 9816-1841 e Douglas (44) 9 9892-2039.",
+      "botao": "Ver comunicado"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Site Mel São José - script.js V2.14
+// Site Mel São José - script.js V2.15
 const btn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 btn.addEventListener('click', () => {
@@ -88,3 +88,42 @@ if (zapBtn && zapLista) {
   document.addEventListener('click', e => { if (!zapLista.hidden && !e.target.closest('.zap-caixa')) fechar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !zapLista.hidden) { fechar(); zapBtn.focus(); } });
 }
+
+// Avisos temporários (V2.15): lê avisos.json e mostra só os que estão dentro de inicio..fim (data de Brasília)
+(() => {
+  const area = document.getElementById('avisos');
+  if (!area) return;
+  const hoje = new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'}); // AAAA-MM-DD
+  const dispensados = (() => { try { return JSON.parse(sessionStorage.getItem('avisosOff') || '[]'); } catch (e) { return []; } })();
+  fetch('avisos.json', {cache: 'no-cache'})
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      (d.avisos || []).filter(a => a.inicio <= hoje && hoje <= a.fim && !dispensados.includes(a.id)).forEach(a => {
+        const el = document.createElement('div');
+        el.className = 'aviso';
+        const tit = document.createElement('strong'); tit.textContent = a.titulo + ':';
+        const txt = document.createElement('span'); txt.textContent = a.texto;
+        el.append(tit, ' ', txt);
+        if (a.imagem && dlg && dlg.showModal) {
+          const bt = document.createElement('button');
+          bt.type = 'button'; bt.className = 'aviso-bt'; bt.textContent = a.botao || 'Ver comunicado';
+          bt.addEventListener('click', () => {
+            const g = dlg.querySelector('img');
+            g.src = a.imagem; g.alt = a.imagem_alt || a.titulo;
+            dlg.showModal();
+          });
+          el.append(bt);
+        }
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'aviso-x'; x.setAttribute('aria-label', 'Fechar aviso'); x.textContent = '×';
+        x.addEventListener('click', () => {
+          el.remove(); if (!area.children.length) area.hidden = true;
+          try { dispensados.push(a.id); sessionStorage.setItem('avisosOff', JSON.stringify(dispensados)); } catch (e) {}
+        });
+        el.append(x);
+        area.append(el);
+      });
+      area.hidden = !area.children.length;
+    })
+    .catch(() => {});
+})();

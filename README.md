@@ -188,3 +188,12 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Contato: "de segunda a sexta, das 8h às 11h30 e das 13h30 às 18h".
 - JSON-LD: `hoursAvailable` (dois `OpeningHoursSpecification`, seg–sex 08:00–11:30 e 13:30–18:00) no `ContactPoint` de atendimento. Fica no ponto de contato porque `openingHoursSpecification` não é propriedade de `Organization`.
 - index.html V2.17.1.
+
+## V2.18 — Campo de avisos temporários
+- Faixa no topo do site (antes do menu) para comunicados com data para acabar. Os avisos ficam em `avisos.json` (campos: `id`, `titulo`, `texto`, `inicio`, `fim`, e opcionais `imagem`, `imagem_alt`, `botao`). Datas no formato AAAA-MM-DD.
+- O aviso aparece de `inicio` até `fim` (inclusive), pela data de Brasília, e some sozinho no dia seguinte; não precisa publicar nada para tirá-lo. Fora do período o HTML nem mostra a faixa.
+- Primeiro aviso: recesso de fim de ano (`2026-12-03` a `2027-01-03`), com o botão "Ver comunicado" que abre a arte `assets/aviso-recesso-2026.jpg` ampliada.
+- Para um novo aviso: copiar o bloco em `avisos.json`, trocar textos e datas (pode haver vários ao mesmo tempo). Depois do período, o bloco antigo pode ser apagado quando quiser.
+- O visitante pode fechar a faixa (×); ela não volta nessa visita, mas reaparece em outra sessão.
+- Limite: a data usada é a do relógio do aparelho do visitante (fuso de Brasília).
+- Versões: index.html V2.18, script.js V2.15, style.css V2.18. Para voltar: reverter o PR da V2.18.

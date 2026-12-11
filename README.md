@@ -197,3 +197,9 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - O visitante pode fechar a faixa (×); ela não volta nessa visita, mas reaparece em outra sessão.
 - Limite: a data usada é a do relógio do aparelho do visitante (fuso de Brasília).
 - Versões: index.html V2.18, script.js V2.15, style.css V2.18. Para voltar: reverter o PR da V2.18.
+
+## V2.18.1 — Correção: S.I.F é de 2016, não de 2002
+- O topo do site, a descrição do Google (`description` e `og:description`), a descrição da organização (JSON-LD) e o `llms.txt` davam a entender que a empresa tem Inspeção Federal desde 2002. O S.I.F foi conquistado em 2016, como a linha do tempo já dizia.
+- Topo: "Desde 2002 produzimos mel e derivados apícolas em Maringá-PR, com Inspeção Federal (S.I.F) desde 2016, ...". Números do topo: "2002 nossa fundação" e "2016 Inspeção Federal (S.I.F)".
+- `sitemap.xml`: `lastmod` da página inicial atualizado para 2026-12-11.
+- Versões: index.html V2.18.1, llms.txt V2.18.1, sitemap.xml V2.18.1. Para voltar: reverter o PR da V2.18.1.

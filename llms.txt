@@ -1,7 +1,7 @@
 # Mel São José (Casa do Mel São José)
-<!-- llms.txt V2.13.2 -->
+<!-- llms.txt V2.18.1 -->
 
-> Produtora de mel e derivados apícolas em Maringá-PR, desde 2002, com Inspeção Federal (S.I.F). Atende consumidores, mercados e revendedores.
+> Produtora de mel e derivados apícolas em Maringá-PR, desde 2002, com Inspeção Federal (S.I.F) desde 2016. Atende consumidores, mercados e revendedores.
 
 ## Páginas
 - [Início, história e produtos](https://melsaojose.com.br/): mel Silvestre, Flor de Laranjeira, Melato de Cana, Jataí; extratos de própolis, spray, composto e pólen apícola.

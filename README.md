@@ -197,3 +197,9 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - O visitante pode fechar a faixa (×); ela não volta nessa visita, mas reaparece em outra sessão.
 - Limite: a data usada é a do relógio do aparelho do visitante (fuso de Brasília).
 - Versões: index.html V2.18, script.js V2.15, style.css V2.18. Para voltar: reverter o PR da V2.18.
+
+## V2.18.2 — Marco de 2002 com dado novo
+- O marco de 2002 repetia quase palavra por palavra o texto de "Nossa história". Agora traz um dado novo informado por Douglas: o começo foi com **30 caixas**, contra as 210 de 2005.
+- Texto: "Com apenas 30 caixas, o Sr. Vanderlei começou a criar abelhas Europa-africanizada e abelhas nativas Jataí, como um hobby de fim de semana. Três anos depois, eram 210."
+- Não alterado: o texto de 2005 e o de "Nossa história" (ainda repetem os números de 2005 entre si).
+- Versões: index.html V2.18.2. Para voltar: reverter o PR da V2.18.2.

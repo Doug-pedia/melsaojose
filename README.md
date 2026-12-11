@@ -203,3 +203,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Topo: "Desde 2002 produzimos mel e derivados apícolas em Maringá-PR, com Inspeção Federal (S.I.F) desde 2016, ...". Números do topo: "2002 nossa fundação" e "2016 Inspeção Federal (S.I.F)".
 - `sitemap.xml`: `lastmod` da página inicial atualizado para 2026-12-11.
 - Versões: index.html V2.18.1, llms.txt V2.18.1, sitemap.xml V2.18.1. Para voltar: reverter o PR da V2.18.1.
+## V2.18.2 — Marco de 2002 com dado novo
+- O marco de 2002 repetia quase palavra por palavra o texto de "Nossa história". Agora traz um dado novo informado por Douglas: o começo foi com **30 caixas**, contra as 210 de 2005.
+- Texto: "Com apenas 30 caixas, o Sr. Vanderlei começou a criar abelhas Europa-africanizada e abelhas nativas Jataí, como um hobby de fim de semana. Três anos depois, eram 210."
+- Não alterado: o texto de 2005 e o de "Nossa história" (ainda repetem os números de 2005 entre si).
+- Versões: index.html V2.18.2. Para voltar: reverter o PR da V2.18.2.

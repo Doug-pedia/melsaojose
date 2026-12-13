@@ -208,3 +208,11 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Texto: "Com apenas 30 caixas, o Sr. Vanderlei começou a criar abelhas Europa-africanizada e abelhas nativas Jataí, como um hobby de fim de semana. Três anos depois, eram 210."
 - Não alterado: o texto de 2005 e o de "Nossa história" (ainda repetem os números de 2005 entre si).
 - Versões: index.html V2.18.2. Para voltar: reverter o PR da V2.18.2.
+
+## V2.19 — Avisos de 2027 programados
+- `avisos.json` (V2) agora traz 13 avisos: o recesso de 2026 e 12 de 2027, cada um com sua arte em `assets/aviso-<nome>-2027.jpg` (mesmo estilo do aviso do recesso).
+- Fecham a empresa (feriados): Carnaval (09/02), Sexta-feira Santa e Páscoa (26/03), Tiradentes (21/04), Aniversário de Maringá (10/05), Corpus Christi (27/05), Independência (07/09), N. Sra. Aparecida (12/10), Finados (02/11) e Proclamação da República (15/11). Datas comemorativas: Dia das Mães (09/05), Dia Mundial das Abelhas (20/05) e Dia dos Pais (08/08).
+- Cada aviso aparece de 7 dias antes (14 nos Dias das Mães e dos Pais) até o último dia, e some sozinho no dia seguinte. Quando dois períodos se encontram (Dia das Mães e Aniversário de Maringá, de 03 a 09/05), as duas faixas aparecem uma abaixo da outra.
+- Fora de 2027: não há Black Friday (a empresa não faz) e nem Dia do Trabalho (01/05/2027 cai num sábado). O recesso de fim de ano de 2027 fica para definir.
+- Em dezembro de 2027, renovar o arquivo com o editor de avisos (artefato), que recalcula as datas de cada ano.
+- Versão: avisos.json V2; index.html, script.js e style.css não mudaram.

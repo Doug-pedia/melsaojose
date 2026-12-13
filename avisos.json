@@ -9,7 +9,7 @@
       "inicio": "2026-12-03",
       "fim": "2027-01-03",
       "imagem": "assets/aviso-recesso-2026.jpg",
-      "imagem_alt": "Comunicado: Recesso de fim de ano. De 24/12 a 03/01. Retomamos o atendimento em 04/01. Atendimento e expedição pausados. Para não ficar sem mel, antecipe seu pedido. WhatsApp Vanderlei (44) 9 9816-1841 e WhatsApp Douglas (44) 9 9892-2039.",
+      "imagem_alt": "Comunicado: Recesso de fim de ano. De 24/12 a 03/01. Pedidos até 22/12. Última entrega 23/12. Retomamos o atendimento em 04/01. Atendimento e expedição pausados. Para não ficar sem mel, antecipe seu pedido. WhatsApp Vanderlei (44) 9 9816-1841 e WhatsApp Douglas (44) 9 9892-2039.",
       "botao": "Ver comunicado"
     },
     {
@@ -125,11 +125,11 @@
     {
       "id": "recesso-fim-de-ano-2027",
       "titulo": "Recesso de fim de ano",
-      "texto": "Estaremos em recesso de 23/12 a 03/01 e retomamos o atendimento em 04/01. Antecipe o seu pedido!",
-      "inicio": "2027-12-02",
+      "texto": "Estaremos em recesso de 24/12 a 03/01 e retomamos o atendimento em 04/01. Antecipe o seu pedido!",
+      "inicio": "2027-12-03",
       "fim": "2028-01-03",
       "imagem": "assets/aviso-recesso-fim-de-ano-2027.jpg",
-      "imagem_alt": "Comunicado: Recesso de fim de ano. De 23/12 a 03/01. Retomamos o atendimento em 04/01. Atendimento e expedição pausados. Para não ficar sem mel, antecipe seu pedido. WhatsApp Vanderlei (44) 9 9816-1841 e WhatsApp Douglas (44) 9 9892-2039.",
+      "imagem_alt": "Comunicado: Recesso de fim de ano. De 24/12 a 03/01. Pedidos até 22/12. Última entrega 23/12. Retomamos o atendimento em 04/01. Atendimento e expedição pausados. Para não ficar sem mel, antecipe seu pedido. WhatsApp Vanderlei (44) 9 9816-1841 e WhatsApp Douglas (44) 9 9892-2039.",
       "botao": "Ver comunicado"
     }
   ]

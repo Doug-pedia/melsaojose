@@ -131,6 +131,16 @@
       "imagem": "assets/aviso-proclamacao-republica-2027.jpg",
       "imagem_alt": "Comunicado: Aviso de feriado, Proclamação da República. Segunda, 15/11. Retomamos o atendimento em 16/11.",
       "botao": "Ver comunicado"
+    },
+    {
+      "id": "recesso-fim-de-ano-2027",
+      "titulo": "Recesso de fim de ano",
+      "texto": "Estaremos em recesso de 23/12 a 03/01 e retomamos o atendimento em 04/01. Antecipe o seu pedido!",
+      "inicio": "2027-12-02",
+      "fim": "2028-01-03",
+      "imagem": "assets/aviso-recesso-fim-de-ano-2027.jpg",
+      "imagem_alt": "Comunicado: Aviso de recesso, de fim de ano. 23/12 a 03/01. Retomamos o atendimento em 04/01.",
+      "botao": "Ver comunicado"
     }
   ]
 }

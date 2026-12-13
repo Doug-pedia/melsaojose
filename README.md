@@ -217,3 +217,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Em dezembro de 2027, renovar o arquivo com o editor de avisos (artefato), que recalcula as datas de cada ano.
 - Nas artes e nas faixas dos Dias das Mães e dos Pais o pedido é só pelo WhatsApp (sem Shopee), e o nome do feriado (subtítulo) usa um marrom mais escuro para ler melhor.
 - Versão: avisos.json V2; index.html, script.js e style.css não mudaram.
+
+## V2.20 — Recesso de fim de ano de 2027
+- Novo aviso `recesso-fim-de-ano-2027`: recesso de 23/12/2027 a 03/01/2028, retomada em 04/01/2028. Aparece de 02/12/2027 a 03/01/2028 e some sozinho em 04/01.
+- Arte nova em `assets/aviso-recesso-fim-de-ano-2027.jpg` (mesmo estilo do recesso de 2026). As datas são provisórias; se mudarem, ajustar no editor de avisos e atualizar o pacote.
+- `avisos.json` passa a ter 13 avisos. Versão: avisos.json V2.

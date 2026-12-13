@@ -73,16 +73,6 @@
       "botao": "Ver comunicado"
     },
     {
-      "id": "corpus-christi-2027",
-      "titulo": "Corpus Christi",
-      "texto": "Não teremos expediente na quinta (27/05). Retomamos o atendimento em 28/05. Antecipe o seu pedido!",
-      "inicio": "2027-05-21",
-      "fim": "2027-05-27",
-      "imagem": "assets/aviso-corpus-christi-2027.jpg",
-      "imagem_alt": "Comunicado: Aviso de feriado, Corpus Christi. Quinta, 27/05. Retomamos o atendimento em 28/05.",
-      "botao": "Ver comunicado"
-    },
-    {
       "id": "dia-dos-pais-2027",
       "titulo": "Dia dos Pais",
       "texto": "Presenteie com mel! Peça pelo WhatsApp.",

@@ -235,3 +235,11 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 ## V2.21.1 — Frase do recesso
 - Nas artes do recesso (2026 e 2027), a frase passou a ser "Para não ficar sem mel, antecipe seu pedido!", no singular e sem o "os", como na faixa do site (escolha de Douglas em 13/12/2026).
 - Mudaram `assets/aviso-recesso-2026.jpg`, `assets/aviso-recesso-fim-de-ano-2027.jpg` e o `imagem_alt` dos dois recessos em `avisos.json`. Editor de avisos: V2.0.1. Para voltar: reverter o PR da V2.21.1.
+
+## V2.22 — Recesso com prazos de pedido e entrega
+- As artes do recesso voltam a mostrar **Pedidos até** e **Última entrega**, informação que existia na arte feita à mão de 2026 e se perdeu na V2.21. Ficam numa faixa amarela de três colunas: Pedidos até · Última entrega · Retomamos em.
+- Recesso de 2026: pedidos até 22/12, última entrega 23/12, recesso de 24/12 a 03/01, retomada 04/01.
+- Recesso de 2027 (provisório, pode mudar): passou para **24/12/2027 a 03/01/2028** (antes 23/12), com pedidos até 22/12, última entrega 23/12 e retomada 04/01/2028. Aparece no site a partir de 03/12/2027. Decisão de Douglas em 13/12/2026.
+- `avisos.json`: texto da faixa e início do recesso de 2027, e `imagem_alt` dos dois recessos (agora com os prazos).
+- Editor de avisos V2.1.1: calcula os prazos sozinho (última entrega = dia útil antes do recesso; pedidos até = dia útil antes dela), e dá para editar ou deixar vazio.
+- Para voltar: reverter o PR da V2.22.

@@ -215,4 +215,5 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Cada aviso aparece de 7 dias antes (14 nos Dias das Mães e dos Pais) até o último dia, e some sozinho no dia seguinte. Quando dois períodos se encontram (Dia das Mães e Aniversário de Maringá, de 03 a 09/05), as duas faixas aparecem uma abaixo da outra.
 - Fora de 2027: não há Black Friday (a empresa não faz) e nem Dia do Trabalho (01/05/2027 cai num sábado). O recesso de fim de ano de 2027 fica para definir.
 - Em dezembro de 2027, renovar o arquivo com o editor de avisos (artefato), que recalcula as datas de cada ano.
+- Nas artes e nas faixas dos Dias das Mães e dos Pais o pedido é só pelo WhatsApp (sem Shopee), e o nome do feriado (subtítulo) usa um marrom mais escuro para ler melhor.
 - Versão: avisos.json V2; index.html, script.js e style.css não mudaram.

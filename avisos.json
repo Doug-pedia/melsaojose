@@ -45,11 +45,11 @@
     {
       "id": "dia-das-maes-2027",
       "titulo": "Dia das Mães",
-      "texto": "Presenteie com mel! Peça pelo WhatsApp ou na Shopee.",
+      "texto": "Presenteie com mel! Peça pelo WhatsApp.",
       "inicio": "2027-04-25",
       "fim": "2027-05-09",
       "imagem": "assets/aviso-dia-das-maes-2027.jpg",
-      "imagem_alt": "Comunicado: Feliz Dia, das Mães. 9 de maio. Peça pelo WhatsApp ou na Shopee.",
+      "imagem_alt": "Comunicado: Feliz Dia, das Mães. 9 de maio. Peça pelo WhatsApp.",
       "botao": "Ver comunicado"
     },
     {
@@ -85,11 +85,11 @@
     {
       "id": "dia-dos-pais-2027",
       "titulo": "Dia dos Pais",
-      "texto": "Presenteie com mel! Peça pelo WhatsApp ou na Shopee.",
+      "texto": "Presenteie com mel! Peça pelo WhatsApp.",
       "inicio": "2027-07-25",
       "fim": "2027-08-08",
       "imagem": "assets/aviso-dia-dos-pais-2027.jpg",
-      "imagem_alt": "Comunicado: Feliz Dia, dos Pais. 8 de agosto. Peça pelo WhatsApp ou na Shopee.",
+      "imagem_alt": "Comunicado: Feliz Dia, dos Pais. 8 de agosto. Peça pelo WhatsApp.",
       "botao": "Ver comunicado"
     },
     {

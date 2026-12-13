@@ -231,3 +231,7 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Mesmos nomes de arquivo em `assets/aviso-*.jpg`. Em `avisos.json` mudou só o `imagem_alt` de cada aviso (agora descreve a arte nova); datas, títulos e textos das faixas não mudaram.
 - As artes saem do editor de avisos (artefato) V2.0, que desenha nesse estilo e deixa escolher cor, ícone e período. Uma cópia do editor antigo ficou guardada à parte para outros projetos.
 - Versão: avisos.json V2; index.html, script.js e style.css não mudaram. Para voltar: reverter o PR da V2.21.
+
+## V2.21.1 — Frase do recesso
+- Nas artes do recesso (2026 e 2027), a frase passou a ser "Para não ficar sem mel, antecipe seu pedido!", no singular e sem o "os", como na faixa do site (escolha de Douglas em 13/12/2026).
+- Mudaram `assets/aviso-recesso-2026.jpg`, `assets/aviso-recesso-fim-de-ano-2027.jpg` e o `imagem_alt` dos dois recessos em `avisos.json`. Editor de avisos: V2.0.1. Para voltar: reverter o PR da V2.21.1.

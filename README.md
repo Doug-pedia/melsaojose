@@ -223,3 +223,11 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Novo aviso `recesso-fim-de-ano-2027`: recesso de 23/12/2027 a 03/01/2028, retomada em 04/01/2028. Aparece de 02/12/2027 a 03/01/2028 e some sozinho em 04/01.
 - Arte nova em `assets/aviso-recesso-fim-de-ano-2027.jpg` (mesmo estilo do recesso de 2026). As datas são provisórias; se mudarem, ajustar no editor de avisos e atualizar o pacote.
 - `avisos.json` passa a ter 13 avisos. Versão: avisos.json V2.
+
+## V2.21 — Artes dos avisos no estilo Pôster colorido
+- As 13 artes dos avisos (recesso de 2026 e os 12 de 2027) foram refeitas no estilo Pôster colorido, aprovado por Douglas em 13/12/2026: fundo na cor de cada ocasião com favo discreto, logo maior, selo de data (ou período "de … a …" nos recessos), ícone próprio em um hexágono e rodapé creme com os WhatsApp, o CNPJ e o endereço legíveis.
+- Cores e ícones: Carnaval roxo (confete), Sexta-feira Santa azul-petróleo (ovo), Tiradentes verde (triângulo), Dia das Mães rosa (flor de alvéolos), Aniversário de Maringá terracota (árvore), Dia das Abelhas âmbar (abelha), Dia dos Pais marrom (gravata), Independência verde-bandeira (losango), N. Sra. Aparecida azul (coroa), Finados cinza (vela), Proclamação vinho (estrela), Recesso azul-noite (estrelas).
+- Recesso: a frase passou a ser "Para não ficar sem mel, antecipe os seus pedidos!" (sem "nas festas").
+- Mesmos nomes de arquivo em `assets/aviso-*.jpg`. Em `avisos.json` mudou só o `imagem_alt` de cada aviso (agora descreve a arte nova); datas, títulos e textos das faixas não mudaram.
+- As artes saem do editor de avisos (artefato) V2.0, que desenha nesse estilo e deixa escolher cor, ícone e período. Uma cópia do editor antigo ficou guardada à parte para outros projetos.
+- Versão: avisos.json V2; index.html, script.js e style.css não mudaram. Para voltar: reverter o PR da V2.21.

@@ -243,3 +243,10 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - `avisos.json`: texto da faixa e início do recesso de 2027, e `imagem_alt` dos dois recessos (agora com os prazos).
 - Editor de avisos V2.1.1: calcula os prazos sozinho (última entrega = dia útil antes do recesso; pedidos até = dia útil antes dela), e dá para editar ou deixar vazio.
 - Para voltar: reverter o PR da V2.22.
+
+## V2.23 — Descrição no Google
+- O Google montava a descrição do site com o subtítulo de "Nossos produtos" e o primeiro botão do filtro ("Todos").
+- Subtítulo: retirada a menção ao mel de abelha Jataí. O produto continua à venda, com card, fotos e botão do WhatsApp.
+- Botões do filtro marcados com `data-nosnippet`, para o texto deles não entrar na descrição do Google. Nada muda no visual.
+- Depois do merge: pedir nova indexação da página inicial no Search Console. A troca depende do Google e pode levar dias ou semanas.
+- Versões: index.html V2.23, sitemap.xml V2.23. Para voltar: reverter o PR da V2.23.

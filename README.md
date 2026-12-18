@@ -250,3 +250,11 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Botões do filtro marcados com `data-nosnippet`, para o texto deles não entrar na descrição do Google. Nada muda no visual.
 - Depois do merge: pedir nova indexação da página inicial no Search Console. A troca depende do Google e pode levar dias ou semanas.
 - Versões: index.html V2.23, sitemap.xml V2.23. Para voltar: reverter o PR da V2.23.
+
+## V2.24 — Aviso da nova tabela de preços de atacado
+- Novo aviso "Nova tabela de preços": a tabela de atacado (lojistas e revendedores) entra em vigor em **15/01/2027**; pedidos até 14/01 ficam no preço atual.
+- A faixa fica no topo do site de **19/12/2026 a 16/02/2027** (60 dias) e some sozinha depois. Texto: "Garanta o preço atual: faça seu pedido até 14/01. A nova tabela de atacado, para lojistas e revendedores, entra em vigor em 15/01/2027."
+- Arte `assets/aviso-tabela-atacado-2027.jpg` no estilo Pôster colorido: selo "Comunicado", cor âmbar escuro (#7A4E12), ícone de etiqueta de preço (escolha de Douglas), rodapé com os WhatsApp. A mesma imagem serve para o WhatsApp.
+- O aviso não mostra valores nem percentuais.
+- Faixas ao mesmo tempo: com o recesso de 19/12/2026 a 03/01/2027 e com o Carnaval de 02/02 a 09/02/2027.
+- Versão: avisos.json V2; index.html, script.js e style.css não mudaram. Para voltar: reverter o PR da V2.24.

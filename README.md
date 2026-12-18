@@ -250,3 +250,10 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - Botões do filtro marcados com `data-nosnippet`, para o texto deles não entrar na descrição do Google. Nada muda no visual.
 - Depois do merge: pedir nova indexação da página inicial no Search Console. A troca depende do Google e pode levar dias ou semanas.
 - Versões: index.html V2.23, sitemap.xml V2.23. Para voltar: reverter o PR da V2.23.
+
+## V2.24 — Aviso da nova tabela de preços de atacado
+- Novo aviso "Nova tabela de preços": a tabela de atacado (lojistas e revendedores) vale a partir de **15/01/2027**. A faixa fica no topo do site de 15/01/2027 a 13/02/2027 (30 dias) e some sozinha depois.
+- Arte `assets/aviso-tabela-atacado-2027.jpg` no estilo Pôster colorido: selo "Comunicado", cor âmbar escuro (#7A4E12), ícone novo de etiqueta de preço, rodapé com os WhatsApp. A mesma imagem serve para mandar aos clientes pelo WhatsApp.
+- O aviso não mostra valores nem percentuais; a tabela continua sendo enviada pelo WhatsApp.
+- Entre 02/02 e 09/02/2027 o site mostra duas faixas ao mesmo tempo (esta e a do Carnaval).
+- Versão: avisos.json V2; index.html, script.js e style.css não mudaram. Para voltar: reverter o PR da V2.24.

@@ -13,6 +13,16 @@
       "botao": "Ver comunicado"
     },
     {
+      "id": "tabela-atacado-2027",
+      "titulo": "Nova tabela de preços",
+      "texto": "A partir de 15/01/2027, vale a nova tabela de preços para lojistas e revendedores. Peça a sua pelo WhatsApp.",
+      "inicio": "2027-01-15",
+      "fim": "2027-02-13",
+      "imagem": "assets/aviso-tabela-atacado-2027.jpg",
+      "imagem_alt": "Comunicado: Nova tabela de preços. Sexta-feira, 15/01/2027. Atacado e revenda. A partir de 15/01/2027, vale a nova tabela de preços para lojistas e revendedores. Peça a sua pelo WhatsApp. WhatsApp Vanderlei (44) 9 9816-1841 e WhatsApp Douglas (44) 9 9892-2039.",
+      "botao": "Ver comunicado"
+    },
+    {
       "id": "carnaval-2027",
       "titulo": "Carnaval",
       "texto": "Não teremos expediente na terça (09/02). Retomamos o atendimento em 10/02. Antecipe o seu pedido!",

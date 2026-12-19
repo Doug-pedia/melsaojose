@@ -258,3 +258,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - O aviso não mostra valores nem percentuais.
 - Faixas ao mesmo tempo: com o recesso de 19/12/2026 a 03/01/2027 e com o Carnaval de 02/02 a 09/02/2027.
 - Versão: avisos.json V2; index.html, script.js e style.css não mudaram. Para voltar: reverter o PR da V2.24.
+
+## V2.24.1 — Aviso da tabela de atacado começa em 04/01
+- A pedido de Douglas, a faixa "Nova tabela de preços" passa a aparecer só a partir de **04/01/2027** (antes 19/12/2026), no retorno do recesso. Continua até 16/02/2027. Texto e arte não mudaram.
+- Assim, durante o recesso o topo do site mostra só a faixa do recesso.
+- Para voltar: reverter o PR da V2.24.1.

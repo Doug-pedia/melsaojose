@@ -263,3 +263,8 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - A pedido de Douglas, a faixa "Nova tabela de preços" passa a aparecer só a partir de **04/01/2027** (antes 19/12/2026), no retorno do recesso. Continua até 16/02/2027. Texto e arte não mudaram.
 - Assim, durante o recesso o topo do site mostra só a faixa do recesso.
 - Para voltar: reverter o PR da V2.24.1.
+
+## V2.25 — "Reajuste de preços" no aviso de atacado
+- A pedido de Douglas, o título do aviso passou de "Nova tabela de preços" para **"Reajuste de preços"** (mais formal). Na faixa do site: "Reajuste de preços (atacado):", para o consumidor final entender que o reajuste é do atacado.
+- Arte `assets/aviso-tabela-atacado-2027.jpg` refeita com o título novo; `imagem_alt` atualizado. Texto, datas (04/01 a 16/02/2027), ícone e cores não mudaram.
+- Para voltar: reverter o PR da V2.25.

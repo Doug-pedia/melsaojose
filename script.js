@@ -108,7 +108,11 @@ if (zapBtn && zapLista) {
         const linkOk = typeof a.link === 'string' && /^(?![a-z][a-z0-9+.-]*:|\/\/)[\w\-./#?=&%]+$/i.test(a.link);
         if (linkOk) {
           const lk = document.createElement('a');
-          lk.className = 'aviso-bt'; lk.href = a.link; lk.textContent = a.botao || 'Ver comunicado';
+          lk.className = 'aviso-bt'; lk.textContent = a.botao || 'Ver comunicado';
+          // na própria página inicial, "index.html#produtos" vira só "#produtos" (rola sem recarregar)
+          const m = a.link.match(/^(?:\.\/)?(?:index\.html)?(#[\w-]+)$/);
+          const naInicial = /\/(index\.html)?$/.test(location.pathname);
+          lk.href = (m && naInicial) ? m[1] : a.link;
           el.append(lk);
         } else if (a.imagem && dlg && dlg.showModal) {
           const bt = document.createElement('button');
@@ -130,6 +134,11 @@ if (zapBtn && zapLista) {
         area.append(el);
       });
       area.hidden = !area.children.length;
+      // V2.26: as faixas entram depois do carregamento e empurram a página; se o endereço tem #seção, rola de novo até ela
+      if (area.children.length && location.hash.length > 1) {
+        const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (alvo) requestAnimationFrame(() => alvo.scrollIntoView({behavior: 'auto'}));
+      }
     })
     .catch(() => {});
 })();

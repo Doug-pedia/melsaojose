@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Gerador do modelo de aviso de recall - Mel São José - V1.1 (21/12/2026). Duas versões: consumidor (padrão) e revendedores (abrir com ?v=revenda no fim do endereço). Abrir no Chrome com o logo.png do site (assets/logo.png) na mesma pasta. A arte aparece na página: botão direito > Salvar imagem como. Para preencher, editar os campos em "const D" no fim do arquivo. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gerador aviso de recall V1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fff}</style></head>
+<body><canvas id="cv"></canvas>
+<script>
+/* Gerador aviso de recall V1.1 — baseado na Arte dos avisos V2.1 (estilo Pôster) do Editor de avisos */
+const W = 900, H = 1300, M = 72;
+const C = { creme: '#FFF8E7', marrom: '#3B2A12', texto: '#4A3A24', suave: '#7A6A52', linha: '#E8DCC0', branco: '#FFFFFF' };
+const SERIF = "'Lora', Georgia, serif", SANS = "'Poppins', 'Nunito', Arial, sans-serif";
+const EMPRESA = ['Indústria e Comércio de Produtos Apícola São José Ltda · CNPJ 22.529.548/0001-66',
+                 'Estrada Zauna, km 2, (nº 1691) Gleba Ribeirão Sarandi · Maringá-PR · CEP 87047-773'];
+const CARTOES = [{ rotulo: 'Vanderlei', valor: '(44) 9 9816-1841' }, { rotulo: 'Douglas', valor: '(44) 9 9892-2039' }];
+function rr(ctx, x, y, w, h, r) { const R = typeof r === 'number' ? [r, r, r, r] : r;
+  ctx.beginPath(); ctx.moveTo(x + R[0], y); ctx.arcTo(x + w, y, x + w, y + h, R[1]); ctx.arcTo(x + w, y + h, x, y + h, R[2]);
+  ctx.arcTo(x, y + h, x, y, R[3]); ctx.arcTo(x, y, x + w, y, R[0]); ctx.closePath(); }
+function quebrar(ctx, txt, maxW) { const out = [];
+  String(txt || '').split('\n').forEach(par => { const ps = par.split(/\s+/).filter(Boolean); let cur = '';
+    ps.forEach(p => { const t = cur ? cur + ' ' + p : p; if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = p; } else cur = t; });
+    if (cur) out.push(cur); }); return out; }
+function espaco(ctx, px) { try { ctx.letterSpacing = px + 'px'; } catch (e) {} }
+function hex2rgb(h) { h = String(h).replace('#', ''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function escurecer(h, f) { return 'rgb(' + hex2rgb(h).map(v => Math.round(v * f)).join(',') + ')'; }
+function hexagono(ctx, cx, cy, r, rot) { ctx.beginPath();
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i + (rot === undefined ? 30 : rot)); const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.closePath(); }
+function favo(ctx) { const r = 32, w = Math.sqrt(3) * r, h = r * 1.5;
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+  for (let row = -1; row * h < H + h; row++) for (let col = -1; col * w < W + w; col++) { hexagono(ctx, col * w + (row % 2 ? w / 2 : 0), row * h, r, 30); ctx.stroke(); }
+  ctx.restore(); }
+// Ícone novo: etiqueta de preço (área 200x200)
+function etiqueta(ctx, a) {
+  ctx.save(); ctx.translate(100, 100); ctx.rotate(-Math.PI / 4); ctx.translate(-100, -100);
+  ctx.fillStyle = a; ctx.beginPath();
+  ctx.moveTo(40, 100); ctx.lineTo(78, 58); ctx.lineTo(176, 58); ctx.arcTo(186, 58, 186, 68, 10); ctx.lineTo(186, 132); ctx.arcTo(186, 142, 176, 142, 10); ctx.lineTo(78, 142); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.arc(76, 100, 12, 0, 7); ctx.fill();
+  ctx.strokeStyle = C.creme; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(108, 86); ctx.lineTo(160, 86); ctx.moveTo(108, 114); ctx.lineTo(146, 114); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = a; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+  const hx = 100 + (76 - 100) * Math.SQRT1_2 , hy = 100 - (76 - 100) * Math.SQRT1_2 * -1;
+  ctx.moveTo(hx, hy); ctx.bezierCurveTo(hx - 30, hy - 40, hx - 10, hy - 70, hx - 40, hy - 80); ctx.stroke();
+}
+function tabela(ctx, a) {
+  ctx.fillStyle = a; rr(ctx, 42, 22, 116, 156, 12); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(42, 52, 116, 4);
+  ctx.fillStyle = C.creme; [72, 100, 128, 156].forEach(y => { ctx.fillRect(58, y - 4, 46, 8); ctx.fillRect(116, y - 4, 26, 8); });
+  ctx.fillStyle = C.creme; ctx.font = '800 22px ' + SANS; ctx.textAlign = 'center'; ctx.fillText('R$', 100, 44); ctx.textAlign = 'left';
+}
+function pote(ctx, a) {
+  ctx.fillStyle = C.creme; rr(ctx, 62, 22, 76, 26, 6); ctx.fill();
+  ctx.fillStyle = a; rr(ctx, 48, 52, 104, 128, 22); ctx.fill();
+  ctx.fillStyle = C.creme; rr(ctx, 62, 92, 76, 50, 8); ctx.fill();
+  ctx.fillStyle = a; hexagono(ctx, 100, 117, 15); ctx.fill();
+}
+const ICONES = { etiqueta, tabela, pote };
+function contatos(ctx, d, x, y, larg) {
+  ctx.fillStyle = C.creme; rr(ctx, 0, y, W, H - y, [44, 44, 0, 0]); ctx.fill();
+  const esc = escurecer(d.cor, .64), ty = y + 45;
+  ctx.fillStyle = d.cor; rr(ctx, x, ty - 13, 26, 20, 3); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x + 5, ty + 5); ctx.lineTo(x + 5, ty + 14); ctx.lineTo(x + 14, ty + 5); ctx.fill();
+  ctx.fillStyle = esc; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '700 18px ' + SANS; espaco(ctx, 3);
+  ctx.fillText((d.contato || 'Peça pelo WhatsApp').toUpperCase(), x + 40, ty); espaco(ctx, 0);
+  const largs = CARTOES.map(c => { ctx.font = '800 34px ' + SANS; const a = ctx.measureText(c.valor).width; ctx.font = '500 18px ' + SANS; return Math.max(a, ctx.measureText(c.rotulo).width); });
+  CARTOES.forEach((c, i) => { const cx = i === 0 ? x : x + larg - largs[i];
+    ctx.fillStyle = C.suave; ctx.font = '500 18px ' + SANS; ctx.fillText(c.rotulo, cx, y + 86);
+    ctx.fillStyle = C.marrom; ctx.font = '800 34px ' + SANS; ctx.fillText(c.valor, cx, y + 124); });
+  ctx.fillStyle = C.linha; ctx.fillRect(x, y + 166, larg, 1);
+  ctx.fillStyle = C.texto; ctx.font = '500 16px ' + SANS; if (d.email) { ctx.fillStyle = C.marrom; ctx.font = '700 18px ' + SANS; ctx.textAlign = 'right'; ctx.fillText(d.email, x + larg, ty); ctx.textAlign = 'left'; ctx.fillStyle = C.texto; ctx.font = '500 16px ' + SANS; } ctx.fillText(EMPRESA[0], x, y + 190); ctx.fillText(EMPRESA[1], x, y + 214);
+}
+function desenhar(canvas, d, logo) {
+  canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d');
+  const cor = d.cor, esc = escurecer(cor, .64), ac = d.acento, larg = W - 2 * M;
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; espaco(ctx, 0);
+  const gr = ctx.createRadialGradient(765, 390, 0, 765, 390, 1150); gr.addColorStop(0, cor); gr.addColorStop(.35, cor); gr.addColorStop(1, esc);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); favo(ctx);
+  const lh = 112, lw = lh * logo.width / logo.height;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.fillStyle = C.creme; rr(ctx, M, 56, lw + 48, lh + 28, 20); ctx.fill(); ctx.restore();
+  ctx.drawImage(logo, M + 24, 70, lw, lh);
+  ctx.font = '600 18px ' + SANS; espaco(ctx, 5); ctx.textBaseline = 'middle';
+  const selo = d.selo.toUpperCase(), sw = ctx.measureText(selo).width;
+  ctx.fillStyle = ac; ctx.fillText(selo, W - M - sw + 5, 126); ctx.fillRect(W - M - sw - 54 + 5, 125, 40, 3); espaco(ctx, 0);
+  ctx.textBaseline = 'alphabetic';
+  let ts = d.titulo.includes('\n') ? 104 : 118, linhas;
+  for (; ts > 56; ts -= 2) { ctx.font = '700 ' + ts + 'px ' + SERIF; linhas = quebrar(ctx, d.titulo, larg); if (linhas.length <= 2 && linhas.every(l => ctx.measureText(l).width <= larg)) break; }
+  if (linhas.length > 1 && ts > 104) { ts = 104; ctx.font = '700 104px ' + SERIF; }
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.15)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 4; ctx.fillStyle = C.branco;
+  linhas.slice(0, 2).forEach((l, i) => ctx.fillText(l, M, 262 + ts * .82 + i * ts)); ctx.restore();
+  const dataTop = 262 + Math.min(linhas.length, 2) * ts + 90;
+  // ícone no hexágono
+  const cx = 765, cy = dataTop + 70, tam = 330;
+  ctx.fillStyle = 'rgba(255,255,255,.07)'; hexagono(ctx, cx, cy, tam * .48); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; hexagono(ctx, cx, cy, tam * .39); ctx.fill();
+  const s = tam * .54 / 200; ctx.save(); ctx.translate(cx - 100 * s, cy - 100 * s); ctx.scale(s, s); (ICONES[d.icone]||etiqueta)(ctx, ac); ctx.restore();
+  // selo de data
+  const nF = '700 ' + (d.dataN.length > 2 ? 84 : 110) + 'px ' + SERIF;
+  ctx.font = nF; const nw = ctx.measureText(d.dataN).width + 60;
+  ctx.font = '800 44px ' + SANS; let mw = ctx.measureText(d.dataM.toUpperCase()).width; ctx.font = '500 20px ' + SANS; mw = Math.max(mw, ctx.measureText(d.dataS).width) + 56;
+  const bh = 142;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.fillStyle = C.creme; rr(ctx, M, dataTop, nw + mw, bh, 22); ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, M, dataTop, nw + mw, bh, 22); ctx.clip(); ctx.fillStyle = ac; ctx.fillRect(M + nw, dataTop, mw, bh); ctx.restore();
+  ctx.fillStyle = esc; ctx.font = nF; ctx.textAlign = 'center'; ctx.fillText(d.dataN, M + nw / 2, dataTop + 108); ctx.textAlign = 'left';
+  ctx.fillStyle = C.marrom; ctx.font = '800 44px ' + SANS; espaco(ctx, 1); ctx.fillText(d.dataM.toUpperCase(), M + nw + 28, dataTop + 72); espaco(ctx, 0);
+  ctx.font = '500 20px ' + SANS; ctx.fillText(d.dataS, M + nw + 28, dataTop + 104);
+  const textoTop = dataTop + 230;
+  ctx.fillStyle = C.branco; ctx.font = '700 42px ' + SERIF;
+  const h2 = quebrar(ctx, d.chamada, 640).slice(0, 2); h2.forEach((l, i) => ctx.fillText(l, M, textoTop + 34 + i * 48));
+  const y = textoTop + 34 + (h2.length - 1) * 48 + 50;
+  ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.font = '400 26px ' + SANS;
+  quebrar(ctx, d.texto, 700).slice(0, 3).forEach((l, i) => ctx.fillText(l, M, y + i * 38));
+  if (d.rodape) { ctx.fillStyle = ac; ctx.font = 'italic 700 40px ' + SERIF; ctx.textAlign = 'right'; ctx.fillText(d.rodape, W - M, 1018); ctx.textAlign = 'left'; }
+  contatos(ctx, d, M, 1062, larg);
+}
+
+function alerta(ctx, a) { ctx.fillStyle = a; ctx.lineJoin = 'round'; ctx.strokeStyle = a; ctx.lineWidth = 18;
+  ctx.beginPath(); ctx.moveTo(100, 26); ctx.lineTo(180, 168); ctx.lineTo(20, 168); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#7A1414'; rr(ctx, 91, 70, 18, 58, 9); ctx.fill(); ctx.beginPath(); ctx.arc(100, 148, 11, 0, 7); ctx.fill(); }
+function recall(canvas, d, logo) {
+  canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d');
+  const cor = d.cor, esc = escurecer(cor, .64), ac = d.acento, larg = W - 2 * M;
+  const gr = ctx.createRadialGradient(765, 390, 0, 765, 390, 1150); gr.addColorStop(0, cor); gr.addColorStop(.35, cor); gr.addColorStop(1, esc);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); favo(ctx);
+  const lh = 112, lw = lh * logo.width / logo.height;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.fillStyle = C.creme; rr(ctx, M, 56, lw + 48, lh + 28, 20); ctx.fill(); ctx.restore();
+  ctx.drawImage(logo, M + 24, 70, lw, lh);
+  ctx.font = '600 18px ' + SANS; espaco(ctx, 5); ctx.textBaseline = 'middle';
+  const selo = d.selo.toUpperCase(), sw = ctx.measureText(selo).width;
+  ctx.fillStyle = ac; ctx.fillText(selo, W - M - sw + 5, 126); ctx.fillRect(W - M - sw - 54 + 5, 125, 40, 3); espaco(ctx, 0); ctx.textBaseline = 'alphabetic';
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.15)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 4; ctx.fillStyle = C.branco; ctx.font = '700 104px ' + SERIF;
+  d.titulo.split('\n').forEach((l, i) => ctx.fillText(l, M, 262 + 104 * .82 + i * 104)); ctx.restore();
+  // ícone
+  const cx = 735, cy = 330, tam = 250;
+  ctx.fillStyle = 'rgba(255,255,255,.07)'; hexagono(ctx, cx, cy, tam * .48); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.08)'; hexagono(ctx, cx, cy, tam * .39); ctx.fill();
+  const s = tam * .5 / 200; ctx.save(); ctx.translate(cx - 100 * s, cy - 100 * s); ctx.scale(s, s); alerta(ctx, ac); ctx.restore();
+  // ficha do produto
+  const fy = 510, fh = 262;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.fillStyle = C.creme; rr(ctx, M, fy, larg, fh, 24); ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, M, fy, larg, fh, 24); ctx.clip(); ctx.fillStyle = ac; ctx.fillRect(M, fy, 14, fh); ctx.restore();
+  const linhas = [['Produto', d.produto], ['Lote(s)', d.lote], ['Validade', d.validade], ['Motivo', d.motivo]];
+  linhas.forEach(([r, v], i) => { const y = fy + 52 + i * 58;
+    ctx.fillStyle = C.suave; ctx.font = '700 16px ' + SANS; espaco(ctx, 3); ctx.fillText(r.toUpperCase(), M + 44, y); espaco(ctx, 0);
+    ctx.fillStyle = C.marrom; ctx.font = '700 30px ' + SERIF; ctx.fillText(v, M + 220, y + 2);
+    if (i) { ctx.fillStyle = C.linha; ctx.fillRect(M + 44, y - 38, larg - 88, 1); } });
+  // chamada e texto
+  ctx.fillStyle = C.branco; ctx.font = '700 44px ' + SERIF; ctx.fillText(d.chamada, M, 838);
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '400 25px ' + SANS;
+  d.texto.split('\n').forEach((l, i) => ctx.fillText(l, M, 884 + i * 36));
+  ctx.fillStyle = ac; ctx.font = '700 22px ' + SANS; ctx.fillText(d.gratis, M, 1038);
+  contatos(ctx, d, M, 1062, larg);
+}
+const D = { selo: 'Aviso de risco', titulo: 'Recall de\nproduto', cor: '#9E1B1B', acento: '#FFD166',
+  produto: '[Nome do produto] [peso]', lote: '[nº do lote]', validade: '[DD/MM/AAAA]', motivo: '[descrição curta]',
+  chamada: 'Não consuma este produto',
+  texto: 'Se você tem este produto, guarde a embalagem e\nfale com a gente. A troca ou a devolução do valor\ncomeça em [DD/MM/AAAA]. [Risco em palavras\nsimples: o que pode acontecer.]',
+  gratis: 'A troca ou devolução é gratuita para o consumidor.',
+  contato: 'Fale com a gente', email: 'sac@melsaojose.com.br' };
+// V1.1: versão para pontos de revenda
+const D_REVENDA = Object.assign({}, D, { selo: 'Aviso aos revendedores',
+  chamada: 'Suspenda a venda deste lote',
+  texto: 'Retire as unidades das prateleiras e separe o\nestoque, sem descartar. Avise a nossa equipe\ninformando a quantidade: vamos até você\nretirar o produto e fazer a troca.',
+  gratis: 'Retirada e troca sem nenhum custo para o revendedor.',
+  contato: 'Avise a nossa equipe' });
+const DADOS = new URLSearchParams(location.search).get('v') === 'revenda' ? D_REVENDA : D;
+const img = new Image();
+img.onload = async () => {
+  await Promise.all(['700 40px Lora', '500 20px Poppins', '600 20px Poppins', '700 20px Poppins', '800 20px Poppins', '400 20px Poppins'].map(f => document.fonts.load(f)));
+  const c = document.getElementById('cv'); recall(c, DADOS, img);
+  document.title = 'OK|' + c.toDataURL('image/jpeg', 0.9);
+};
+img.src = 'logo.png';
+</script></body></html>

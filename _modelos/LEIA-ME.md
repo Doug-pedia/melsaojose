@@ -9,7 +9,7 @@ Os arquivos ficam guardados aqui, prontos para uma emergência.
 - `gerador-artes-recall.html` — gerador das artes (abrir no Chrome com `assets/logo.png` na mesma pasta; versão revendedores com `?v=revenda`).
 
 ### Para ativar num recall real
-1. Preencher tudo entre [colchetes] em `recall.html`.
+1. Preencher tudo entre [colchetes] em `recall.html` e trocar o `robots` de "noindex, nofollow" para "index, follow".
 2. Gerar as duas artes preenchidas e salvar como `assets/recall-consumidor-[ano].jpg` e `assets/recall-revendedores-[ano].jpg`.
 3. **Mover** `recall.html` para a raiz do site (junto do `index.html`).
 4. Pôr o link "Recall" no rodapé de `index.html`, `politica-de-privacidade.html` e `404.html`.

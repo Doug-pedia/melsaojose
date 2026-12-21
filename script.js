@@ -1,4 +1,4 @@
-// Site Mel São José - script.js V2.15
+// Site Mel São José - script.js V2.26
 const btn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 btn.addEventListener('click', () => {
@@ -104,7 +104,13 @@ if (zapBtn && zapLista) {
         const tit = document.createElement('strong'); tit.textContent = a.titulo + ':';
         const txt = document.createElement('span'); txt.textContent = a.texto;
         el.append(tit, ' ', txt);
-        if (a.imagem && dlg && dlg.showModal) {
+        // V2.26: aviso com "link" (página do próprio site, ex.: recall.html) abre a página; senão, abre a imagem
+        const linkOk = typeof a.link === 'string' && /^(?![a-z][a-z0-9+.-]*:|\/\/)[\w\-./#?=&%]+$/i.test(a.link);
+        if (linkOk) {
+          const lk = document.createElement('a');
+          lk.className = 'aviso-bt'; lk.href = a.link; lk.textContent = a.botao || 'Ver comunicado';
+          el.append(lk);
+        } else if (a.imagem && dlg && dlg.showModal) {
           const bt = document.createElement('button');
           bt.type = 'button'; bt.className = 'aviso-bt'; bt.textContent = a.botao || 'Ver comunicado';
           bt.addEventListener('click', () => {

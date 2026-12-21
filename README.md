@@ -268,3 +268,9 @@ Para adicionar mais marcos, copie um bloco `<div class="marco reveal">` em `inde
 - A pedido de Douglas, o título do aviso passou de "Nova tabela de preços" para **"Reajuste de preços"** (mais formal). Na faixa do site: "Reajuste de preços (atacado):", para o consumidor final entender que o reajuste é do atacado.
 - Arte `assets/aviso-tabela-atacado-2027.jpg` refeita com o título novo; `imagem_alt` atualizado. Texto, datas (04/01 a 16/02/2027), ícone e cores não mudaram.
 - Para voltar: reverter o PR da V2.25.
+
+## V2.26 — Botão do aviso com link e menu das páginas internas no celular
+- `script.js` V2.26: um aviso do `avisos.json` pode ter o campo opcional **`link`** (página do próprio site, ex.: `"link": "recall.html"`). Com ele, o botão da faixa abre a página; sem ele, continua abrindo a imagem, como antes. Links para outros sites ou com `javascript:` são ignorados (o botão volta a abrir a imagem).
+- `style.css` V2.26: nas páginas internas (Política de Privacidade e 404), o botão "Voltar ao site" fica no próprio topo no celular e não cobre mais o título. Classe nova `menu-simples` no `<nav>` dessas páginas (substitui o `style="display:flex"`).
+- Testes (Chrome headless): aviso do reajuste segue abrindo a arte; aviso simulado com `link` abre a página; `link` com `javascript:` ignorado; título visível abaixo do topo em 340, 390 e 1280 px; sem erros de JavaScript.
+- Para voltar: reverter o PR da V2.26.

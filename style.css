@@ -1,4 +1,4 @@
-/* Site Mel São José - style.css V2.18 */
+/* Site Mel São José - style.css V2.26 */
 :root{
   --ambar:#C98A1B; --ambar-btn:#9A6508; --ambar-esc:#9A6508; --mel:#F2B632; --mel-claro:#FFE29A;
   --creme:#FFF8E7; --marrom:#3B2A12; --texto:#4A3A24; --branco:#fff;
@@ -237,6 +237,14 @@ dialog#zoom-dlg img{display:block;max-width:100%;max-height:86vh;width:auto;heig
 .aviso strong{color:var(--mel);font-weight:800}
 .aviso-bt{background:var(--mel);color:var(--marrom);border:0;border-radius:999px;padding:5px 14px;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
 .aviso-bt:hover{background:var(--mel-claro)}
+a.aviso-bt{text-decoration:none;display:inline-block}
 .aviso-x{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--creme);font-size:1.4rem;line-height:1;cursor:pointer}
 .aviso-x:hover{background:rgba(255,255,255,.14)}
 .aviso-bt:focus-visible,.aviso-x:focus-visible{outline:3px solid var(--mel-claro);outline-offset:2px}
+
+/* V2.26: menu simples das páginas internas (Política, 404, Recall): no celular fica no próprio topo, sem cobrir o título */
+.menu.menu-simples{display:flex}
+@media(max-width:900px){
+  .menu.menu-simples{display:flex;position:static;flex-direction:row;padding:0;background:none;border:0;gap:10px}
+  .menu.menu-simples .btn{white-space:nowrap}
+}

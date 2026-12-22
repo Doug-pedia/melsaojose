@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Site Mel São José - Página de Recall (MODELO, DESATIVADA) V1.1 - 21/12/2026 (menu-simples do style.css V2.26)
+     Fica em _modelos/: o GitHub Pages não publica pastas que começam com "_".
+     NÃO PUBLICAR COMO ESTÁ. Guardado no projeto para emergência.
+     Para usar: preencher tudo entre [colchetes], salvar como recall.html na raiz do site,
+     colocar as artes em assets/ (recall-consumidor-[ano].jpg e recall-revendedores-[ano].jpg),
+     incluir o link "Recall" no rodapé de todas as páginas, incluir no sitemap.xml
+     e na faixa (avisos.json) usar "link": "recall.html" (script.js V2.26). Manter no ar por 5 anos (Portaria MJSP 618/2019). -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall: [nome do produto], lote [nº] | Mel São José</title>
+  <meta name="description" content="Aviso de risco: recall do produto [nome do produto], lote [nº], validade [DD/MM/AAAA]. Não consuma. Troca ou devolução gratuita.">
+  <meta name="robots" content="noindex, nofollow"><!-- AO ATIVAR: trocar para "index, follow" -->
+  <link rel="canonical" href="https://melsaojose.com.br/recall.html">
+  <meta name="theme-color" content="#C98A1B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,700&family=Nunito:wght@400;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,700&family=Nunito:wght@400;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .recall-alerta{background:#9E1B1B;color:#fff;border-radius:16px;padding:18px 22px;margin:18px 0 26px}
+    .recall-alerta strong{color:#FFD166}
+    .recall-ficha{border:1px solid #E8DCC0;border-left:8px solid #9E1B1B;border-radius:12px;background:#FFF8E7;padding:6px 20px;margin:16px 0 24px}
+    .recall-ficha dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:0;margin:0}
+    .recall-ficha dt,.recall-ficha dd{padding:10px 0;border-top:1px solid #E8DCC0;margin:0}
+    .recall-ficha dt:first-of-type,.recall-ficha dt:first-of-type + dd{border-top:0}
+    .recall-ficha dt{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;color:#7A6A52;padding-right:16px}
+    .recall-arte{display:block;width:100%;max-width:450px;height:auto;border-radius:12px;margin:12px 0 24px}
+    .doc ol{padding-left:22px}
+    .doc h3{font-size:1.1rem;margin:20px 0 6px}
+    .recall-revenda{border-top:2px dashed #E8DCC0;margin-top:36px;padding-top:12px}
+  </style>
+</head>
+<body>
+<header class="topo rolou">
+  <div class="container topo-in">
+    <a href="index.html" class="marca"><img src="assets/logo.png" alt="" class="marca-logo" onerror="this.style.display='none'"><span>Mel São José</span></a>
+    <nav class="menu menu-simples" aria-label="Navegação"><a href="index.html" class="btn btn-pequeno">Voltar ao site</a></nav>
+  </div>
+</header>
+<main>
+  <section class="doc">
+    <div class="container">
+      <h1>Recall: [nome do produto], lote [nº]</h1>
+      <p class="atualizado">Aviso de risco ao consumidor · Publicado em [DD/MM/AAAA]</p>
+
+      <div class="recall-alerta" role="alert">
+        <p><strong>Não consuma este produto.</strong> Se você tem o lote abaixo, guarde a embalagem e fale com a gente. A troca ou devolução é <strong>gratuita</strong>.</p>
+      </div>
+
+      <div class="recall-ficha">
+        <dl>
+          <dt>Produto</dt><dd>[nome do produto], [peso/volume], embalagem [tipo]</dd>
+          <dt>Lote(s)</dt><dd>[nº do lote]</dd>
+          <dt>Validade</dt><dd>[DD/MM/AAAA]</dd>
+          <dt>Fabricação</dt><dd>[DD/MM/AAAA a DD/MM/AAAA]</dd>
+          <dt>Onde foi vendido</dt><dd>[estados / cidades / canais]</dd>
+        </dl>
+      </div>
+
+      <h2>Para consumidores</h2>
+      <p>A Indústria e Comércio de Produtos Apícola São José Ltda (Mel São José), CNPJ 22.529.548/0001-66, convoca os consumidores que compraram o produto acima a entrar em contato com a empresa.</p>
+
+      <h3>Motivo</h3>
+      <p>[Descrição clara do problema identificado.]</p>
+
+      <h3>Risco</h3>
+      <p>[O que pode acontecer com quem consumir, em palavras simples.]</p>
+
+      <h3>O que fazer</h3>
+      <ol>
+        <li>Não consuma o produto.</li>
+        <li>Guarde a embalagem com o lote visível.</li>
+        <li>Fale com a gente pelos canais abaixo.</li>
+      </ol>
+      <p>A partir de <strong>[DD/MM/AAAA]</strong>, a Mel São José fará a [troca do produto / devolução do valor pago], <strong>sem nenhum custo para o consumidor</strong>.</p>
+
+      <img class="recall-arte" src="assets/recall-consumidor-[ano].jpg" width="900" height="1300" loading="lazy"
+           alt="Aviso de risco: Recall de produto. [Produto], lote [nº], validade [DD/MM/AAAA]. Motivo: [motivo]. Não consuma este produto. Troca ou devolução gratuita. WhatsApp Vanderlei (44) 9 9816-1841 e Douglas (44) 9 9892-2039. E-mail sac@melsaojose.com.br.">
+
+      <h2>Atendimento</h2>
+      <p>De segunda a sexta, das 08h às 11h30 e das 13h30 às 18h.</p>
+      <ul>
+        <li>WhatsApp: <a href="https://wa.me/5544998161841">Vanderlei (44) 9 9816-1841</a> · <a href="https://wa.me/5544998922039">Douglas (44) 9 9892-2039</a></li>
+        <li>E-mail: <a href="mailto:sac@melsaojose.com.br">sac@melsaojose.com.br</a></li>
+        <li>Endereço: Estrada Zauna, km 2, (n° 1691) Gleba Ribeirão Sarandi, Maringá-PR, CEP 87047-773</li>
+      </ul>
+
+      <section class="recall-revenda" aria-labelledby="revenda">
+        <h2 id="revenda">Para pontos de revenda</h2>
+        <p>Se a sua loja tem unidades do lote <strong>[nº]</strong>:</p>
+        <ol>
+          <li>Suspenda a venda imediatamente e retire o produto das prateleiras.</li>
+          <li>Separe as unidades em local identificado, sem descartar.</li>
+          <li>Avise a nossa equipe informando quantas unidades você tem.</li>
+        </ol>
+        <p>Nossa equipe vai até você para retirar o produto e fazer a troca, <strong>sem nenhum custo</strong>. Se um cliente procurar a sua loja com esse lote, oriente-o a não consumir o produto e a falar conosco pelos canais acima.</p>
+        <img class="recall-arte" src="assets/recall-revendedores-[ano].jpg" width="900" height="1300" loading="lazy"
+             alt="Aviso aos revendedores: Recall de produto. [Produto], lote [nº], validade [DD/MM/AAAA]. Suspenda a venda deste lote, separe o estoque sem descartar e avise a nossa equipe. Retirada e troca sem custo. WhatsApp Vanderlei (44) 9 9816-1841 e Douglas (44) 9 9892-2039.">
+      </section>
+
+      <p>Os demais lotes e produtos da Mel São José não são afetados por este recall. [Confirmar antes de publicar.]</p>
+      <p>A Mel São José pede desculpas pelo transtorno e reforça o compromisso com a segurança e a qualidade dos seus produtos.</p>
+      <p>Maringá-PR, [DD/MM/AAAA].</p>
+    </div>
+  </section>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <p>© <span id="ano">2026</span> Indústria e Comércio de Produtos Apícola São José Ltda · CNPJ 22.529.548/0001-66</p>
+    <p>Estrada Zauna, km 2, (n° 1691) Gleba Ribeirão Sarandi · Maringá-PR · CEP 87047-773</p>
+    <p><a href="index.html">Início</a> · <a href="politica-de-privacidade.html">Política de Privacidade</a> · <a href="recall.html">Recall</a></p>
+  </div>
+</footer>
+<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+</body>
+</html>

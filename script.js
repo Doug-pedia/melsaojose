@@ -1,4 +1,4 @@
-// Site Mel São José - script.js V2.15
+// Site Mel São José - script.js V2.26
 const btn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 btn.addEventListener('click', () => {
@@ -104,7 +104,17 @@ if (zapBtn && zapLista) {
         const tit = document.createElement('strong'); tit.textContent = a.titulo + ':';
         const txt = document.createElement('span'); txt.textContent = a.texto;
         el.append(tit, ' ', txt);
-        if (a.imagem && dlg && dlg.showModal) {
+        // V2.26: aviso com "link" (página do próprio site, ex.: recall.html) abre a página; senão, abre a imagem
+        const linkOk = typeof a.link === 'string' && /^(?![a-z][a-z0-9+.-]*:|\/\/)[\w\-./#?=&%]+$/i.test(a.link);
+        if (linkOk) {
+          const lk = document.createElement('a');
+          lk.className = 'aviso-bt'; lk.textContent = a.botao || 'Ver comunicado';
+          // na própria página inicial, "index.html#produtos" vira só "#produtos" (rola sem recarregar)
+          const m = a.link.match(/^(?:\.\/)?(?:index\.html)?(#[\w-]+)$/);
+          const naInicial = /\/(index\.html)?$/.test(location.pathname);
+          lk.href = (m && naInicial) ? m[1] : a.link;
+          el.append(lk);
+        } else if (a.imagem && dlg && dlg.showModal) {
           const bt = document.createElement('button');
           bt.type = 'button'; bt.className = 'aviso-bt'; bt.textContent = a.botao || 'Ver comunicado';
           bt.addEventListener('click', () => {
@@ -124,6 +134,11 @@ if (zapBtn && zapLista) {
         area.append(el);
       });
       area.hidden = !area.children.length;
+      // V2.26: as faixas entram depois do carregamento e empurram a página; se o endereço tem #seção, rola de novo até ela
+      if (area.children.length && location.hash.length > 1) {
+        const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (alvo) requestAnimationFrame(() => alvo.scrollIntoView({behavior: 'auto'}));
+      }
     })
     .catch(() => {});
 })();
